@@ -22,7 +22,7 @@ app.use(
     origin: (origin, c) => {
       const allowedOrigins = (c.env.ALLOWED_ORIGIN ?? "")
         .split(",")
-        .map((allowedOrigin) => allowedOrigin.trim())
+        .map((allowedOrigin: string) => allowedOrigin.trim())
         .filter(Boolean);
 
       if (!origin) {
