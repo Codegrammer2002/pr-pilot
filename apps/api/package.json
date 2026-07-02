@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev --local --port 8787",
+    "dev": "wrangler dev src/index.ts --local --ip 127.0.0.1 --port 8787 --inspector-ip 127.0.0.1 --inspector-port 0 --show-interactive-dev-session false --persist-to /private/tmp/pr-pilot-wrangler-state",
     "build": "tsc --noEmit",
     "test": "vitest run --passWithNoTests"
   },
