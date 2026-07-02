@@ -19,7 +19,22 @@ const app = new Hono<{ Bindings: Bindings }>();
 app.use(
   "*",
   cors({
-    origin: (origin, c) => c.env.ALLOWED_ORIGIN ?? origin,
+    origin: (origin, c) => {
+      const allowedOrigins = (c.env.ALLOWED_ORIGIN ?? "")
+        .split(",")
+        .map((allowedOrigin) => allowedOrigin.trim())
+        .filter(Boolean);
+
+      if (!origin) {
+        return allowedOrigins[0] ?? "*";
+      }
+
+      if (allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+        return origin;
+      }
+
+      return allowedOrigins[0] ?? origin;
+    },
     allowMethods: ["GET", "POST", "OPTIONS"],
     allowHeaders: ["Content-Type"]
   })
