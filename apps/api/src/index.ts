@@ -47,6 +47,18 @@ app.get("/health", (c) => {
   });
 });
 
+app.get("/", (c) => {
+  return c.json({
+    ok: true,
+    service: "pr-pilot-api",
+    message: "PR Pilot API is running.",
+    endpoints: {
+      health: "GET /health",
+      importPr: "POST /import-pr"
+    }
+  });
+});
+
 app.post("/import-pr", async (c) => {
   const body = await c.req.json().catch(() => null);
   const parsedBody = importPrSchema.safeParse(body);
