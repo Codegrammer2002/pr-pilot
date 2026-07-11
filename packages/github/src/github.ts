@@ -37,6 +37,11 @@ export async function fetchPullRequestFiles(input: {
   const response = await fetcher(endpoint, { headers });
 
   if (!response.ok) {
+    console.error("GitHub files API failed", {
+      status: response.status,
+      statusText: response.statusText,
+      body: await response.text()
+    });
     throw new GitHubFilesFetchError();
   }
 

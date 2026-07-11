@@ -46,6 +46,20 @@ Open `http://localhost:3000`, paste a public GitHub pull request URL, and click 
 
 The frontend calls the API at `http://localhost:8787` by default. To use a different API URL, set `NEXT_PUBLIC_API_BASE_URL` before starting the web app.
 
+## Deployed API
+
+The MVP Worker API is deployed on Cloudflare Workers:
+
+```text
+https://pr-pilot-api.pr-pilot-parvbhardwaj.workers.dev
+```
+
+Health check:
+
+```bash
+curl https://pr-pilot-api.pr-pilot-parvbhardwaj.workers.dev/health
+```
+
 For public repositories, no GitHub token is required. To raise GitHub API rate limits, set a Worker secret named `GITHUB_TOKEN`:
 
 ```bash
