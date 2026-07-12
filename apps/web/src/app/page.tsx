@@ -3,7 +3,8 @@
 import type { ImportPrResponse, ReviewFinding } from "@pr-pilot/shared";
 import { useMemo, useState } from "react";
 
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8787";
+const apiBaseUrl =
+  process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://pr-pilot-api.pr-pilot-parvbhardwaj.workers.dev";
 
 export default function Home() {
   const [url, setUrl] = useState("");

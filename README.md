@@ -44,7 +44,7 @@ pnpm dev:web
 
 Open `http://localhost:3000`, paste a public GitHub pull request URL, and click **Analyze PR**.
 
-The frontend calls the API at `http://localhost:8787` by default. To use a different API URL, set `NEXT_PUBLIC_API_BASE_URL` before starting the web app.
+The frontend calls the deployed Worker API by default. To use a different API URL, set `NEXT_PUBLIC_API_BASE_URL` before starting the web app.
 
 ## Deployed API
 
