@@ -33,6 +33,10 @@ app.use(
         return origin;
       }
 
+      if (new URL(origin).hostname.endsWith(".vercel.app")) {
+        return origin;
+      }
+
       return allowedOrigins[0] ?? origin;
     },
     allowMethods: ["GET", "POST", "OPTIONS"],
