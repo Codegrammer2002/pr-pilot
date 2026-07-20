@@ -35,7 +35,7 @@ export default function Home() {
 
       setResult(data as ImportPrResponse);
     } catch {
-      setError("Unable to reach the PR Pilot API. Make sure the Worker is running locally.");
+      setError(`Unable to reach the PR Pilot API at ${apiBaseUrl}. Check the API deployment and CORS settings.`);
     } finally {
       setIsLoading(false);
     }
