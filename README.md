@@ -7,6 +7,7 @@ PR Pilot is a full-stack pull request risk reviewer. It lets a developer paste a
 - Parse GitHub PR URLs
 - Fetch changed files from GitHub
 - Analyze changed files with deterministic rules
+- Enhance reviews with an optional OpenAI-backed review agent
 - Generate risk score
 - Suggest missing tests
 - Generate draft review comment
@@ -66,6 +67,15 @@ For public repositories, no GitHub token is required. To raise GitHub API rate l
 pnpm --filter @pr-pilot/api wrangler secret put GITHUB_TOKEN
 ```
 
+To enable the AI review agent, set a Worker secret named `OPENAI_API_KEY` and redeploy the API:
+
+```bash
+pnpm --filter @pr-pilot/api wrangler secret put OPENAI_API_KEY
+pnpm --filter @pr-pilot/api exec wrangler deploy
+```
+
+The API uses `OPENAI_MODEL=gpt-5-mini` by default. The AI agent keeps the existing response shape and falls back to deterministic review if the key is missing or the AI request fails.
+
 ## Useful Commands
 
 ```bash
@@ -81,5 +91,4 @@ pnpm dev
 - D1 persistence
 - R2 diff storage
 - Queue-based background reviews
-- AI-generated review summaries
 - Human approval before posting GitHub comments

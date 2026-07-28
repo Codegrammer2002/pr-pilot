@@ -1,4 +1,4 @@
-import type { GitHubChangedFile, PRReviewResult, ReviewFinding, SuggestedTest } from "@pr-pilot/shared";
+import type { PRReviewResult, ReviewFinding } from "@pr-pilot/shared";
 
 export function createSummary(riskLevel: PRReviewResult["riskLevel"]) {
   if (riskLevel === "high") {
@@ -45,30 +45,6 @@ export function createDraftComment(input: {
     "Suggested next steps:",
     ...input.findings.map((finding) => `- ${finding.suggestedFix}`)
   ].join("\n");
-}
-
-export async function generateReviewWithAI(input: {
-  changedFiles: GitHubChangedFile[];
-  findings: ReviewFinding[];
-  suggestedTests: SuggestedTest[];
-}): Promise<{
-  summary: string;
-  draftComment: string;
-}> {
-  const riskScore = Math.min(
-    input.findings.reduce((sum, finding) => {
-      if (finding.severity === "high") return sum + 35;
-      if (finding.severity === "medium") return sum + 20;
-      return sum + 10;
-    }, 0),
-    100
-  );
-  const riskLevel = riskScore >= 70 ? "high" : riskScore >= 30 ? "medium" : "low";
-
-  return {
-    summary: createSummary(riskLevel),
-    draftComment: createDraftComment({ riskScore, riskLevel, findings: input.findings })
-  };
 }
 
 function capitalize(value: string) {

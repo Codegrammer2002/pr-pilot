@@ -1,2 +1,3 @@
 export { reviewChangedFiles } from "./risk";
-export { createDraftComment, createSummary, generateReviewWithAI } from "./summary";
+export { generateReviewWithAI, buildAiReviewPrompt, parseAiReviewResponse } from "./ai";
+export { createDraftComment, createSummary } from "./summary";
